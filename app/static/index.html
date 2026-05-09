@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Parcel Wing Python Example</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero">
+        <p class="eyebrow">Parcel Wing Python SDK</p>
+        <h1>Send a test email from Python</h1>
+        <p class="lede">
+          A minimal FastAPI starter app that keeps your API key on the server and sends email through
+          the official Parcel Wing Python SDK.
+        </p>
+      </section>
+
+      <section class="card-grid">
+        <form id="email-form" class="card form-card">
+          <div class="field-row two-columns">
+            <label>
+              API key
+              <input
+                id="apiKey"
+                name="apiKey"
+                type="password"
+                autocomplete="off"
+                placeholder="pw_live_..."
+              />
+              <span id="api-key-help" class="hint">Used only for this local request.</span>
+            </label>
+            <label>
+              Base URL
+              <input id="baseUrl" name="baseUrl" type="url" value="https://parcelwing.com" />
+            </label>
+          </div>
+
+          <div class="field-row two-columns">
+            <label>
+              From
+              <input
+                id="from"
+                name="from"
+                required
+                placeholder="Acme <hello@yourdomain.com>"
+              />
+            </label>
+            <label>
+              To
+              <input
+                id="to"
+                name="to"
+                required
+                placeholder="person@example.com"
+              />
+              <span class="hint">Use commas for multiple recipients.</span>
+            </label>
+          </div>
+
+          <label>
+            Reply-To <span class="optional">optional</span>
+            <input id="replyTo" name="replyTo" type="email" placeholder="support@yourdomain.com" />
+          </label>
+
+          <label>
+            Subject
+            <input
+              id="subject"
+              name="subject"
+              required
+              value="Hello from Parcel Wing and Python"
+            />
+          </label>
+
+          <label>
+            Plain text message
+            <textarea id="text" name="text" rows="6">It works! This email was sent from the Parcel Wing Python example app.</textarea>
+          </label>
+
+          <details>
+            <summary>Add HTML body</summary>
+            <label>
+              HTML message
+              <textarea id="html" name="html" rows="6" placeholder="<strong>It works!</strong>"></textarea>
+            </label>
+          </details>
+
+          <button id="submit-button" type="submit">Send test email</button>
+        </form>
+
+        <aside class="card code-card">
+          <h2>What this does</h2>
+          <p>
+            Your browser sends the form to FastAPI. The server creates a Parcel Wing client and queues
+            the email.
+          </p>
+          <pre><code>from parcelwing import ParcelWing
+
+with ParcelWing(api_key=api_key) as client:
+    emails = client.emails.send(
+        from_="Acme &lt;hello@yourdomain.com&gt;",
+        to="person@example.com",
+        subject="Hello from Parcel Wing",
+        text="It works.",
+    )</code></pre>
+          <div id="result" class="result" hidden></div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="/static/app.js" type="module"></script>
+  </body>
+</html>
