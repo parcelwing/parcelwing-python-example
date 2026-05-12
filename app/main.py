@@ -10,9 +10,8 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
-
 from parcelwing import ParcelWing, ParcelWingError, is_parcelwing_error
+from pydantic import BaseModel, Field
 
 load_dotenv()
 

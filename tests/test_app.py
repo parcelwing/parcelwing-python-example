@@ -4,7 +4,6 @@ from fastapi.testclient import TestClient
 
 from app.main import app
 
-
 client = TestClient(app)
 
 
@@ -20,8 +19,9 @@ def test_config_route_returns_defaults(monkeypatch):
         "defaultBaseUrl": "https://parcelwing.com",
     }
 
+def test_send_email_requires_api_key(monkeypatch):
+    monkeypatch.delenv("PARCELWING_API_KEY", raising=False)
 
-def test_send_email_requires_api_key():
     response = client.post(
         "/api/send-test-email",
         json={
